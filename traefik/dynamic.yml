@@ -1,0 +1,29 @@
+http:
+  routers:
+    auth-router:
+      rule: "PathPrefix(`/api/auth/`)"
+      service: auth-service
+      
+    ticket-router:
+      rule: "PathPrefix(`/api/tickets/`)"
+      service: ticket-service
+      
+    frontend-router:
+      rule: "PathPrefix(`/`)"
+      service: frontend-service
+
+  services:
+    auth-service:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:8001"
+          
+    ticket-service:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:8002"
+          
+    frontend-service:
+      loadBalancer:
+        servers:
+          - url: "http://localhost:3000"

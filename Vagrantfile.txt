@@ -1,0 +1,47 @@
+# Vagrantfile - Déploiement multi-serveurs pour Connect Fibre
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/focal64"
+  
+  # Serveur 1: Traefik (Reverse Proxy)
+  config.vm.define "traefik" do |traefik|
+    traefik.vm.network "private_network", ip: "192.168.50.10"
+    traefik.vm.hostname = "traefik-server"
+  end
+  
+  # Serveur 2: Consul (Service Registry)
+  config.vm.define "consul" do |consul|
+    consul.vm.network "private_network", ip: "192.168.50.11"
+    consul.vm.hostname = "consul-server"
+  end
+  
+  # Serveur 3: Auth Service
+  config.vm.define "auth" do |auth|
+    auth.vm.network "private_network", ip: "192.168.50.12"
+    auth.vm.hostname = "auth-service"
+  end
+  
+  # Serveur 4: Ticket Service
+  config.vm.define "ticket" do |ticket|
+    ticket.vm.network "private_network", ip: "192.168.50.13"
+    ticket.vm.hostname = "ticket-service"
+  end
+  
+  # Serveur 5: Notification Service
+  config.vm.define "notification" do |notification|
+    notification.vm.network "private_network", ip: "192.168.50.14"
+    notification.vm.hostname = "notification-service"
+  end
+  
+  # Serveur 6: API Gateway
+  config.vm.define "gateway" do |gateway|
+    gateway.vm.network "private_network", ip: "192.168.50.15"
+    gateway.vm.hostname = "gateway-server"
+  end
+  
+  # Serveur 7: Frontend
+  config.vm.define "frontend" do |frontend|
+    frontend.vm.network "private_network", ip: "192.168.50.16"
+    frontend.vm.hostname = "frontend-server"
+  end
+end

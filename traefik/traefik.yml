@@ -1,0 +1,12 @@
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  web:
+    address: ":8081"
+
+providers:
+  file:
+    filename: "dynamic.yml"
+    watch: true
